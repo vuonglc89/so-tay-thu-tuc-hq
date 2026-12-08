@@ -194,7 +194,7 @@ mark{background:color-mix(in srgb,var(--brass) 30%,transparent);color:inherit;bo
 .stat b{display:block;font:600 clamp(32px,4vw,46px)/1 var(--f-display);color:var(--accent);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;margin-bottom:10px}
 .stat span{display:block;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .feature .fcard{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line-2);padding:26px 26px 22px;background-color:var(--surface);background-image:radial-gradient(var(--dots) 1px,transparent 1.3px),radial-gradient(120% 90% at 100% 100%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%);background-size:14px 14px,100% 100%;box-shadow:var(--shadow)}
-.feature .fcard::after{content:"121";position:absolute;right:-8px;bottom:-40px;font:700 150px/1 var(--f-display);color:var(--accent);opacity:.07;letter-spacing:-.05em;pointer-events:none}
+.feature .fcard::after{content:attr(data-day);position:absolute;right:-8px;bottom:-40px;font:700 150px/1 var(--f-display);color:var(--accent);opacity:.07;letter-spacing:-.05em;pointer-events:none}
 .feature .badge{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;padding:4px 10px}
 .feature ul{list-style:none;margin:16px 0 0;padding:0;position:relative;z-index:1;font-size:14px;color:var(--ink-2)}
 .feature li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px dashed var(--line-2)}
@@ -514,7 +514,8 @@ blockquote.law .ctx{color:var(--muted);font-size:13.5px}
 .xx-tbl tr.hi td.rate{color:var(--warn)}
 
 /* ---------- Bản tin ---------- */
-.bt-home{margin-top:18px}
+.feature .bt-more{position:relative;z-index:1;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line-2);font-size:13.5px;color:var(--muted)}
+.feature .bt-more a{font-weight:600}
 .bt-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.bt-grid{grid-template-columns:minmax(0,1fr)}.bt-days{flex-direction:row!important;overflow-x:auto;position:static!important}.bt-day{min-width:200px}}
 .bt-days{display:flex;flex-direction:column;gap:8px;position:sticky;top:84px}
@@ -2048,11 +2049,11 @@ function viewHome(){
         <div class="stat"><b>${QUIZ.length}</b><span>câu luyện tập<br>3 cấp độ</span></div>
       </div>
     </div>
-    <aside class="feature">
-      <div class="cap"><div class="eyebrow">Điểm mới cần nhớ</div><h3>Thông tư 121/2025 thay đổi gì trong thủ tục hải quan?</h3></div>
-      <div class="fcard">
-        <span class="badge">${icon("doc")} TT 121/2025/TT-BTC</span>
-        <ul>${NEW121.slice(0, 5).map(n => `<li><span><b>${esc(n[0])}:</b> ${esc(n[1])}</span></li>`).join("")}</ul>
+    <aside class="feature" id="bthome">
+      <div class="cap"><div class="eyebrow">Bản tin hằng ngày</div><h3 id="bthometitle">Bản tin Hải quan mới nhất</h3></div>
+      <div class="fcard" id="bthomecard">
+        <span class="badge">${icon("news")} Bản tin Hải quan</span>
+        <div id="bthomebody" class="muted" style="margin-top:14px;font-size:14px">Đang tải bản tin…</div>
       </div>
     </aside>
   </section>
@@ -2062,7 +2063,6 @@ function viewHome(){
     <a href="#cong-cu-sua-huy"><span>${icon("branch")}</span><span><b>Sửa hay hủy tờ khai?</b><span>Trả lời 4 câu</span></span></a>
     <a href="#luyen-tap"><span>${icon("cap")}</span><span><b>Luyện tập</b><span>Trắc nghiệm, thi thử, thẻ nhớ</span></span></a>
   </div>
-  <section class="card pad bt-home" id="bthome"><div class="row" style="justify-content:space-between"><div class="row" style="gap:10px"><span style="color:var(--accent)">${icon("news")}</span><b>Bản tin Hải quan mới nhất</b></div><a class="btn sm ghost" href="#ban-tin">Xem tất cả bản tin</a></div><div id="bthomebody" class="muted" style="margin-top:8px;font-size:14px">Đang tải…</div></section>
   ${groups}`;
 }
 
@@ -3305,8 +3305,27 @@ function route(){
   else { nav = "trang-chu"; app.innerHTML = viewHome(); crumb = ["Tổng quan"]; after = () => {
     loadCorpus().then(c => { const n = c.docs.reduce((s, d) => s + d.arts.length, 0); const el = $("#statArts"); if (el) el.textContent = n; }).catch(() => { const el = $("#statArts"); if (el) el.textContent = "—"; });
     loadBanTin().then(b => { const el = $("#bthomebody"); if (!el) return; const it = b.items[0]; if (!it) { el.textContent = "Chưa có bản tin."; return; }
-      el.className = ""; el.innerHTML = `<a href="#ban-tin-${it.date}" style="font-weight:600">${esc(fmtDay(it.date))}</a>${it.heads.length ? `<ul class="list" style="margin-top:6px">${it.heads.slice(0, 4).map(x => `<li>${mdInline(x)}</li>`).join("")}</ul>` : `<p style="margin:4px 0 0" class="muted">Không có văn bản quan trọng.</p>`}${it.hs.length ? `<p style="margin:6px 0 0" class="muted">${it.hs.length} kết quả phân loại HS mới · <a href="#ban-tin-hs">tra cứu</a></p>` : ""}`; })
-      .catch(() => { const s = $("#bthome"); if (s) s.hidden = true; });
+      const [y, m, d] = it.date.split("-");
+      $("#bthometitle").textContent = `Bản tin Hải quan ngày ${d}/${m}/${y}`;
+      $("#bthomecard").dataset.day = d;
+      $("#bthomecard .badge").innerHTML = `${icon("news")} ${esc(fmtDay(it.date))}`;
+      const cut = (s, n) => { s = String(s || "").replace(/\*\*/g, "").trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s; };
+      /* Mỗi văn bản: số hiệu (đậm) – nơi ban hành, kèm một dòng “Nội dung” rút gọn */
+      const lines = String(it.md).split("\n").map(l => l.trim()), docs = [];
+      lines.forEach((l, i) => {
+        if (!/^(?:[1-9]️?⃣|\u{1F51F})/u.test(l)) return;
+        const head = l.replace(/^(?:[1-9]️?⃣|\u{1F51F})\s*/u, "").replace(/\*\*/g, "");
+        const parts = head.split(/\s+[–-]\s+/);
+        let sum = ""; for (let j = i + 1; j < lines.length && j < i + 6; j++) { const mm = lines[j].match(/^•\s*Nội dung:\s*(.+)$/); if (mm) { sum = mm[1]; break; } }
+        docs.push({ no: parts[0], from: parts.slice(1).join(" – "), sum });
+      });
+      const hsRows = it.hs.slice(0, Math.max(0, 5 - docs.length));
+      const docLis = docs.slice(0, 4).map(x => `<li><span><b>${esc(x.no)}</b>${x.from ? ` <span class="muted">– ${esc(x.from)}</span>` : ""}${x.sum ? `<br>${esc(cut(x.sum, 170))}` : ""}</span></li>`).join("");
+      const hsLis = hsRows.map(r => `<li><span><b>${esc(cut(r.ten, 90))}</b><br>Mã HS <span class="mono">${esc(r.hs)}</span>${r.so ? ` · ${esc(r.so)}` : ""}${r.thue ? ` · thuế NK ${esc(r.thue)}` : ""}</span></li>`).join("");
+      el.className = "";
+      el.innerHTML = `<ul style="margin-top:0">${docLis}${hsLis || (docs.length ? "" : `<li><span>Không có văn bản quan trọng trong ngày.</span></li>`)}</ul>
+        <p class="bt-more">${docs.length > 4 ? `+${docs.length - 4} văn bản khác · ` : ""}${it.hs.length ? `${it.hs.length} kết quả phân loại HS · ` : ""}<a href="#ban-tin-${it.date}">Đọc toàn bộ bản tin →</a></p>`; })
+      .catch(() => { const el = $("#bthomebody"); if (el) el.innerHTML = `Chưa tải được bản tin. <a href="#ban-tin">Mở trang Bản tin</a>`; });
   }; }
   renderNav(nav); setCrumb(crumb);
   if (after) after();
