@@ -12,24 +12,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Roboto:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Phong cách báo tài chính: nền xám nhạt, khối trắng, thanh menu ngang xanh navy, nhãn đỏ; chữ thân Inter, tiêu đề Roboto đậm; góc bo nhỏ, ít bóng. Nút mặt trời/trăng chuyển nền tối. */
+/* Phong cách cổng tra cứu pháp luật: nền trắng, khối viền xám mảnh, thanh menu cam, tiêu đề mục cam đỏ, link xanh đậm, nút vàng; chữ Arial gọn, tên trang chữ có chân. Nút mặt trời/trăng chuyển nền tối. */
 :root{
-  --paper:#f5f6f8; --surface:#ffffff; --sunk:#f2f4f7; --ink:#1c1c1c; --ink-2:#404957; --muted:#6b7280; --line:#e5e8ed; --line-2:#d3d8e0;
-  --g-han:#0b5aa0; --g-han-s:#e5eff9; --g-ma:#0d7a5f; --g-ma-s:#e0f2ec; --g-cs:#6a43a8; --g-cs-s:#efe9f8; --g-vp:#c90000; --g-vp-s:#fde8e8;
-  --nav:#ffffff; --nav-bg:#ffffff; --nav-ink:#404957; --nav-hi:#004370; --nav-hover:#f2f5f9;
-  --accent:#004370; --accent-hover:#00335a; --accent-ink:#ffffff; --accent-soft:#e6eef5; --hl:#cfe0ee;
-  --red:#c90000; --red-soft:#fde8e8;
-  --topbar:#004370; --topbar-ink:#ffffff; --topbar-hi:#00335a; --topbar-line:#c90000;
-  --eyebrow:#c90000; --dots:rgba(0,67,112,.06);
-  --seal-bg:#004370; --seal-ink:#ffffff; --seal-line:rgba(255,255,255,.45); --seal-glow:none;
-  --brass:#8a5a00; --brass-soft:#fbf0d9; --quote:#fafbfc;
-  --ok:#1b7a43; --ok-soft:#e3f3e8; --warn:#9a5b00; --warn-soft:#fdf0db; --bad:#c90000; --bad-soft:#fde8e8;
-  --shadow:0 1px 2px rgba(16,24,40,.05);
-  --f-body:"Inter","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --f-display:"Roboto","Inter","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --f-serif:"Inter","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --paper:#f4f4f4; --surface:#ffffff; --sunk:#f6f6f6; --ink:#1a1a1a; --ink-2:#333333; --muted:#777777; --line:#e3e3e3; --line-2:#cfcfcf;
+  --g-han:#0b5aa0; --g-han-s:#e5eff9; --g-ma:#0d7a5f; --g-ma-s:#e0f2ec; --g-cs:#6a43a8; --g-cs-s:#efe9f8; --g-vp:#d0021b; --g-vp-s:#fde8e8;
+  --nav:#ffffff; --nav-bg:#ffffff; --nav-ink:#333333; --nav-hi:#003f7a; --nav-hover:#fff4e5;
+  --accent:#003f7a; --accent-hover:#002b55; --accent-ink:#ffffff; --accent-soft:#e8eef6; --hl:#ffe9b8;
+  --red:#d0021b; --red-soft:#fde8e8;
+  --topbar:#f7941d; --topbar-grad:linear-gradient(#fbb040,#f28c13); --topbar-ink:#ffffff; --topbar-hi:#de7a08; --topbar-line:#d96f00;
+  --orange:#f15a22; --orange-2:#f7941d; --orange-soft:#fff3e2; --orange-head:#ffaf40; --maroon:#8c0945;
+  --btn-bg:linear-gradient(#ffe07a,#fdc72f); --btn-ink:#1a1a1a; --btn-line:#e0a800;
+  --eyebrow:#f15a22; --dots:rgba(247,148,29,.07);
+  --seal-bg:#c4161c; --seal-ink:#ffffff; --seal-line:rgba(255,255,255,.55); --seal-glow:none;
+  --brass:#8a5a00; --brass-soft:#fbf0d9; --quote:#fafafa;
+  --ok:#1b7a43; --ok-soft:#e3f3e8; --warn:#9a5b00; --warn-soft:#fdf0db; --bad:#d0021b; --bad-soft:#fde8e8;
+  --shadow:none;
+  --f-body:Arial,Helvetica,"Noto Sans KR",sans-serif;
+  --f-display:Arial,Helvetica,"Noto Sans KR",sans-serif;
+  --f-serif:Arial,Helvetica,"Noto Sans KR",sans-serif;
+  --f-title:"Times New Roman",Times,"Noto Serif KR",serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --r:6px; --nav-w:268px;
+  --r:4px; --nav-w:268px;
   color-scheme:light;
 }
 :root[data-look="dark"]{
@@ -38,9 +41,11 @@
   --nav:#141a22; --nav-bg:#141a22; --nav-ink:#b5bdc8; --nav-hi:#ffffff; --nav-hover:rgba(255,255,255,.05);
   --accent:#5aa9e6; --accent-hover:#7dbcef; --accent-ink:#06121d; --accent-soft:rgba(90,169,230,.13); --hl:#1f4b6e;
   --red:#ff6b6b; --red-soft:rgba(255,107,107,.13);
-  --topbar:#0a2d4a; --topbar-ink:#e8f1f8; --topbar-hi:#07233a; --topbar-line:#ff6b6b;
-  --eyebrow:#ff7a7a; --dots:rgba(255,255,255,.05);
-  --seal-bg:#0a5a94; --seal-ink:#ffffff; --seal-line:rgba(255,255,255,.4); --seal-glow:none;
+  --topbar:#5e3a0e; --topbar-grad:linear-gradient(#7a4c12,#5a360b); --topbar-ink:#fff4e4; --topbar-hi:#4a2c08; --topbar-line:#a8620f;
+  --orange:#ff8a57; --orange-2:#f5a54a; --orange-soft:rgba(245,165,74,.12); --orange-head:#8a5414; --maroon:#f08cb6;
+  --btn-bg:linear-gradient(#e7b743,#c9971f); --btn-ink:#1a1407; --btn-line:#a87c14;
+  --eyebrow:#ff8a57; --dots:rgba(255,255,255,.05);
+  --seal-bg:#b3262b; --seal-ink:#ffffff; --seal-line:rgba(255,255,255,.4); --seal-glow:none;
   --brass:#e1b866; --brass-soft:rgba(225,184,102,.12); --quote:#141a22;
   --ok:#5cc78a; --ok-soft:rgba(92,199,138,.13); --warn:#e9b45c; --warn-soft:rgba(233,180,92,.13); --bad:#ff7a7a; --bad-soft:rgba(255,122,122,.13);
   --shadow:0 1px 2px rgba(0,0,0,.3);
@@ -646,11 +651,84 @@ html[lang=ko] :is(.brand b,.topnav a,th,.eyebrow,.nav .grp,.navhead span){letter
 .qa.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* ---------- Lớp giao diện kiểu cổng tra cứu pháp luật (cam – xanh đậm, chữ Arial) ---------- */
+body{font-size:14.5px;line-height:1.6;-webkit-font-smoothing:auto}
+h1,h2,h3,h4{letter-spacing:0}
+a:hover{color:var(--orange)}
+/* Đầu trang: nền trắng ngả cam bên phải, tên trang chữ có chân màu đỏ sẫm */
+header.bar{background:var(--surface)}
+.bar .in{background:linear-gradient(90deg,var(--surface) 45%,var(--orange-soft));padding-block:9px}
+.brand b{font:700 22px/1.1 var(--f-title);color:var(--seal-bg);letter-spacing:.01em}
+.brand small{font:italic 12.5px/1.45 var(--f-body);color:var(--orange-2)}
+.brand small em{font-style:italic;color:var(--maroon)}
+.seal{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--seal-bg)}
+.kbtn{background:var(--surface);border-color:#b5b5b5;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);border-radius:3px}
+.kbtn:hover{border-color:var(--orange-2)}
+.kbtn kbd{background:var(--btn-bg);border-color:var(--btn-line);color:var(--btn-ink);font-weight:700}
+.iconbtn{border-radius:3px}
+.iconbtn:hover{border-color:var(--orange-2);color:var(--orange)}
+/* Thanh menu cam */
+.topnav{background:var(--topbar-grad);border-bottom:2px solid var(--topbar-line)}
+.topnav a{font:700 13px/1 var(--f-display);text-transform:none;letter-spacing:0;height:38px;padding:0 13px;opacity:1;border-right:1px solid rgba(255,255,255,.28)}
+.topnav a:hover{background:var(--topbar-hi)}
+.topnav a.on{background:var(--surface);color:var(--orange)}
+.topnav a .new,.topnav a.on .new,:root[data-look="dark"] .topnav a.on .new{background:#ff0000;color:#fff;border-radius:3px}
+/* Cột mục lục: tiêu đề nhóm là dải cam bo góc trên, mục chọn nền cam nhạt */
+.navhead span{font:700 13px var(--f-display);color:var(--orange);border-left:3px solid var(--orange-2)}
+.nav .grp{background:var(--orange-head);color:#fff;border:0;border-radius:5px 5px 0 0;padding:6px 10px;margin:16px 0 4px;font:700 12.5px/1.3 var(--f-display);letter-spacing:.01em;text-transform:none}
+.nav a.it{font-size:13.5px;border-radius:0;border-bottom:1px dotted var(--line)}
+.nav a.it:hover{color:var(--accent)}
+.nav a.it.on{background:var(--orange-soft);color:var(--accent);font-weight:700;box-shadow:inset 3px 0 0 var(--orange-2)}
+.nav a.it.on svg.i{color:var(--orange)}
+/* Tiêu đề mục: chữ cam đỏ có mũi tên, gạch chân cam */
+.eyebrow{font:700 12.5px/1.5 var(--f-display);letter-spacing:.02em;color:var(--orange)}
+.sec>h2,.ghead h2,.tg-head h2{color:var(--orange);font-family:var(--f-display);font-weight:700;letter-spacing:0}
+.sec>h2{font-size:18px;border-bottom:1px solid var(--line-2)}
+.sec>h2::before{content:"";flex:none;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--orange-2);margin-right:-4px}
+.sec>h2::after{background:var(--orange-2);width:90px;height:2px;bottom:-1px}
+.sec>h2 .n{color:var(--maroon);border-color:var(--maroon)}
+.ghead h2{font-size:20px}
+.ghead span{color:var(--maroon)}
+.h1,.display{font-family:var(--f-display);letter-spacing:0;color:var(--accent)}
+.display{font-size:clamp(30px,3.4vw,44px)}
+.lede{color:var(--ink-2)}
+/* Khối, thẻ: viền xám mảnh, góc bo nhỏ, không bóng */
+.card,.tile,.quick a,.tcard,details.qa,.feature .fcard{border-color:var(--line);box-shadow:none}
+.tile:hover,.quick a:hover,.tcard:hover{border-color:var(--orange-2);box-shadow:none;transform:none}
+.tile .ic,.tc-ic{background:var(--orange-soft);color:var(--orange)}
+.tile h3,.tcard b{color:var(--accent);font-weight:700}
+.feature .fcard{border-top:3px solid var(--orange-2)}
+.feature .fcard::after{color:var(--orange-2)}
+.feature .badge{color:#fff;background:#ff0000;border-color:#ff0000;border-radius:4px}
+.stat b{color:var(--orange);font-weight:700}
+/* Nút chính màu vàng, tab/lọc đang chọn màu cam */
+.btn{background:var(--btn-bg);border-color:var(--btn-line);color:var(--btn-ink);font-weight:700}
+.btn:hover:not(:disabled){background:var(--btn-bg);border-color:var(--orange-2);filter:brightness(1.04)}
+.btn.ghost{background:var(--surface);color:var(--accent);border-color:var(--line-2)}
+.btn.ghost:hover:not(:disabled){background:var(--orange-soft);border-color:var(--orange-2)}
+.pill{border-radius:4px 4px 0 0;background:var(--sunk);border-color:var(--line-2)}
+.pill:hover{border-color:var(--orange-2)}
+.pill[aria-pressed="true"],.hs.on,.toolnav a.on{background:var(--orange-2);border-color:var(--orange-2);color:#fff}
+.chip{background:var(--orange-soft);color:var(--maroon)}
+/* Hỏi đáp */
+details.qa summary{color:var(--accent)}
+details.qa summary::before{background:var(--orange-2);color:#fff;border-radius:3px}
+details.qa .a{font-style:normal}
+.qa.hl{border-color:var(--orange-2);box-shadow:0 0 0 2px var(--orange-soft)}
+.linkbtn{color:var(--accent);border-radius:3px}
+.linkbtn:hover{border-color:var(--orange-2);color:var(--orange)}
+.langbtn{border-radius:3px}
+/* Chân trang */
+footer.ft{background:var(--sunk);border-top:3px solid var(--orange-2)}
+.langbtn span{border-radius:2px}
+.langbtn:hover{border-color:var(--orange-2)}
+.bt-item{border-left-color:var(--orange-2);color:var(--accent)}
+
 </style>
 <link rel="canonical" href="https://vuonglc89.github.io/so-tay-thu-tuc-hq/">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#004370">
+<meta name="theme-color" content="#f7941d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sổ tay Thủ tục Hải quan · Ken Logistics">
 <meta property="og:title" content="Sổ tay Thủ tục Hải quan · 베트남 세관 절차 핸드북">
