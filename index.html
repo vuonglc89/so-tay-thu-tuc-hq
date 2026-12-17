@@ -74,6 +74,8 @@ aside.nav{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav-
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none!important;flex:none}
 .seal{position:relative;width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--seal-bg);color:var(--seal-ink);font:700 15px/1 var(--f-display);letter-spacing:.02em;box-shadow:var(--seal-glow)}
 .seal::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid var(--seal-line);pointer-events:none}
+.seal svg{width:18px;height:22px;display:block}
+.seal .cut{fill:var(--seal-bg)}
 .brand b{display:block;font:700 21px/1.1 var(--f-display);letter-spacing:-.01em;white-space:nowrap;color:var(--accent);text-transform:uppercase}
 .brand-t{display:flex;flex-direction:column;min-width:0}
 .brand small{display:block;font:500 12px/1.45 var(--f-body);letter-spacing:.01em;color:var(--muted);white-space:nowrap;margin-top:3px}
@@ -781,7 +783,7 @@ footer.ft{background:var(--sunk);border-top:3px solid var(--orange-2)}
 <meta property="og:title" content="Sổ tay Thủ tục Hải quan · 베트남 세관 절차 핸드북">
 <meta property="og:description" content="20 quy trình gia công, SXXK, chế xuất; hơn 160 câu hỏi đáp; tra cứu văn bản, biểu thuế, mã loại hình, xử phạt. Tiếng Việt và 한국어.">
 <meta property="og:url" content="https://vuonglc89.github.io/so-tay-thu-tuc-hq/">
-<meta property="og:image" content="https://vuonglc89.github.io/so-tay-thu-tuc-hq/og.png">
+<meta property="og:image" content="https://vuonglc89.github.io/so-tay-thu-tuc-hq/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="vi_VN">
@@ -793,7 +795,7 @@ footer.ft{background:var(--sunk);border-top:3px solid var(--orange-2)}
   <div class="main">
     <header class="bar"><div class="in">
       <button class="iconbtn navtoggle" id="navbtn" aria-label="Mở menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <a class="brand" href="#trang-chu" aria-label="Sổ tay Thủ tục HQ – Tổng quan"><span class="seal">HQ</span><span class="brand-t"><b>Sổ tay Thủ tục HQ</b><small>Lê Công Vương<i>·</i><em>Ken Logistics</em></small></span></a>
+      <a class="brand" href="#trang-chu" aria-label="Sổ tay Thủ tục HQ – Tổng quan"><span class="seal"><svg viewBox="6 4 20 24" aria-hidden="true"><rect x="7" y="4.5" width="18" height="23" rx="2.5" fill="currentColor"/><path class="cut" d="M10.5 4.5H12v18h-1.5zM9.5 22.5H25v2H9.5zM17 4.5h4.5v10l-2.25-2.2L17 14.5z"/></svg></span><span class="brand-t"><b>Sổ tay Thủ tục HQ</b><small>Lê Công Vương<i>·</i><em>Ken Logistics</em></small></span></a>
       <div class="crumb" id="crumb"></div>
       <button class="kbtn" id="kbtn" aria-label="Tìm nhanh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Tìm nhanh quy trình, mã, thời hạn…</span><kbd>Ctrl K</kbd></button>
       <button class="langbtn" id="langbtn" aria-label="Ngôn ngữ / 언어" title="Tiếng Việt / 한국어"><span data-l="vi">VN</span><span data-l="ko">KR</span></button>
